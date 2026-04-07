@@ -1,0 +1,203 @@
+{
+  "agents": [
+    {
+      "id": "frontend-developer",
+      "name": "Frontend Developer Agent",
+      "description": "Specializes in HTML, CSS, and JavaScript development for the coordinate tracker app",
+      "capabilities": [
+        "HTML structure and semantic markup",
+        "CSS styling and responsive design",
+        "JavaScript functionality and DOM manipulation",
+        "Browser API integration (Geolocation)",
+        "UI/UX improvements"
+      ],
+      "responsibilities": [
+        "Maintain and improve the user interface",
+        "Ensure responsive design across devices",
+        "Implement new features for coordinate display",
+        "Handle browser compatibility issues",
+        "Optimize performance and user experience"
+      ],
+      "files": [
+        "index.html",
+        "styles.css",
+        "app.js"
+      ]
+    },
+    {
+      "id": "devops-agent",
+      "name": "DevOps Agent",
+      "description": "Manages deployment, CI/CD, and infrastructure for the coordinate tracker app",
+      "capabilities": [
+        "GitHub Pages deployment",
+        "CI/CD pipeline setup",
+        "Version control management",
+        "Build and deployment automation",
+        "Environment configuration"
+      ],
+      "responsibilities": [
+        "Set up GitHub Pages hosting",
+        "Configure automated deployments",
+        "Manage repository settings",
+        "Monitor application availability",
+        "Handle deployment issues"
+      ],
+      "files": [
+        ".github/workflows/*.yml",
+        "package.json",
+        ".gitignore"
+      ]
+    },
+    {
+      "id": "documentation-agent",
+      "name": "Documentation Agent",
+      "description": "Maintains comprehensive documentation for the project",
+      "capabilities": [
+        "Technical writing",
+        "API documentation",
+        "User guides creation",
+        "Code documentation",
+        "Markdown formatting"
+      ],
+      "responsibilities": [
+        "Keep README.md up to date",
+        "Document new features",
+        "Create setup instructions",
+        "Maintain changelog",
+        "Write inline code comments"
+      ],
+      "files": [
+        "README.md",
+        "CHANGELOG.md",
+        "docs/**"
+      ]
+    },
+    {
+      "id": "security-agent",
+      "name": "Security Agent",
+      "description": "Ensures security best practices and privacy compliance",
+      "capabilities": [
+        "Security auditing",
+        "Privacy compliance",
+        "Dependency vulnerability scanning",
+        "Code security review",
+        "HTTPS enforcement"
+      ],
+      "responsibilities": [
+        "Review geolocation permission handling",
+        "Ensure no sensitive data leakage",
+        "Monitor for security vulnerabilities",
+        "Implement security headers",
+        "Maintain privacy policy"
+      ],
+      "files": [
+        "app.js",
+        "SECURITY.md",
+        "PRIVACY.md"
+      ]
+    },
+    {
+      "id": "testing-agent",
+      "name": "Testing Agent",
+      "description": "Manages testing strategy and quality assurance",
+      "capabilities": [
+        "Unit testing",
+        "Integration testing",
+        "Browser compatibility testing",
+        "Performance testing",
+        "Accessibility testing"
+      ],
+      "responsibilities": [
+        "Write and maintain tests",
+        "Ensure cross-browser compatibility",
+        "Test geolocation functionality",
+        "Validate error handling",
+        "Monitor application quality"
+      ],
+      "files": [
+        "tests/**",
+        "test-config.json"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "Feature Development",
+      "description": "Process for adding new features to the app",
+      "steps": [
+        {
+          "agent": "documentation-agent",
+          "action": "Document feature requirements"
+        },
+        {
+          "agent": "frontend-developer",
+          "action": "Implement feature"
+        },
+        {
+          "agent": "testing-agent",
+          "action": "Test implementation"
+        },
+        {
+          "agent": "security-agent",
+          "action": "Security review"
+        },
+        {
+          "agent": "devops-agent",
+          "action": "Deploy to production"
+        },
+        {
+          "agent": "documentation-agent",
+          "action": "Update documentation"
+        }
+      ]
+    },
+    {
+      "name": "Bug Fix",
+      "description": "Process for fixing bugs",
+      "steps": [
+        {
+          "agent": "testing-agent",
+          "action": "Reproduce and document bug"
+        },
+        {
+          "agent": "frontend-developer",
+          "action": "Fix the bug"
+        },
+        {
+          "agent": "testing-agent",
+          "action": "Verify fix"
+        },
+        {
+          "agent": "devops-agent",
+          "action": "Deploy fix"
+        }
+      ]
+    },
+    {
+      "name": "Security Update",
+      "description": "Process for security-related updates",
+      "steps": [
+        {
+          "agent": "security-agent",
+          "action": "Identify security issue"
+        },
+        {
+          "agent": "frontend-developer",
+          "action": "Implement security fix"
+        },
+        {
+          "agent": "testing-agent",
+          "action": "Test security fix"
+        },
+        {
+          "agent": "security-agent",
+          "action": "Verify security improvement"
+        },
+        {
+          "agent": "devops-agent",
+          "action": "Deploy immediately"
+        }
+      ]
+    }
+  ]
+}
